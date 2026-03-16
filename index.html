@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Artify | Indian Art Gallery</title>
+    <meta name="description" content="Artify — Celebrating the rich heritage of Indian art, from Madhubani to Mughal Miniatures.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- LOADING SCREEN -->
+    <div id="loader">
+        <div class="loader-mandala">
+            <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="100" cy="100" r="90" fill="none" stroke="#FF8C00" stroke-width="2" stroke-dasharray="8 6" class="mandala-ring r1"/>
+                <circle cx="100" cy="100" r="65" fill="none" stroke="#FFD700" stroke-width="1.5" stroke-dasharray="4 8" class="mandala-ring r2"/>
+                <circle cx="100" cy="100" r="40" fill="none" stroke="#7B1C2E" stroke-width="2" stroke-dasharray="6 4" class="mandala-ring r3"/>
+                <circle cx="100" cy="100" r="8" fill="#FF8C00"/>
+            </svg>
+        </div>
+        <p class="loader-text">Artify</p>
+    </div>
+
+    <!-- HEADER -->
+    <header id="site-header">
+        <nav>
+            <a class="logo" href="#home">
+                <span class="logo-icon">🪷</span>
+                <span class="logo-text">Artify</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#featured">Featured</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#about">About</a></li>
+            </ul>
+            <div class="nav-right">
+                <div class="search-bar">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" id="search-input" placeholder="Search Indian Art..." autocomplete="off">
+                </div>
+                <button class="theme-toggle" id="theme-toggle" title="Toggle dark mode">🌙</button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- HERO -->
+    <section id="home" class="hero">
+        <!-- Petals only inside hero -->
+        <div id="petal-container" aria-hidden="true"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <p class="hero-tagline">India's Living Legacy · Since Centuries</p>
+            <h1>Where Art Breathes<br><em>Culture</em></h1>
+            <p class="hero-sub">Discover centuries of storytelling through the vibrant colors, sacred traditions, and boundless soul of Indian art.</p>
+            <div class="hero-buttons">
+                <a href="#gallery" class="btn-primary">Explore Gallery</a>
+                <a href="#featured" class="btn-secondary">See Featured</a>
+            </div>
+            <div class="hero-badges">
+                <span class="badge">🎨 12+ Art Forms</span>
+                <span class="badge">🗺️ 28 States</span>
+                <span class="badge">🖼️ 500+ Works</span>
+            </div>
+        </div>
+        <div class="hero-scroll-hint">
+            <div class="scroll-line"></div>
+            <span>Scroll</span>
+        </div>
+    </section>
+
+    <!-- FEATURED ARTWORK -->
+    <section id="featured" class="featured-section">
+        <div class="featured-inner">
+            <div class="featured-text reveal">
+                <span class="section-label" style="color:var(--saffron)">✦ Artwork of the Week</span>
+                <h2>Peacock of Mithila</h2>
+                <p>This masterpiece of Madhubani art from Bihar captures the divine beauty of Lord Krishna's sacred companion — the Peacock. Every line drawn freehand with bamboo and nib pens by master artisan <strong>Sita Devi</strong>.</p>
+                <div class="featured-meta">
+                    <div class="meta-item"><span class="meta-label">Origin</span><span class="meta-val">Madhubani, Bihar</span></div>
+                    <div class="meta-item"><span class="meta-label">Style</span><span class="meta-val">Katchni & Bharni</span></div>
+                    <div class="meta-item"><span class="meta-label">Medium</span><span class="meta-val">Natural Dyes on Cloth</span></div>
+                </div>
+                <a href="#gallery" class="btn-primary">View All Works</a>
+            </div>
+            <div class="featured-image reveal">
+                <div class="featured-frame">
+                    <img src="images/art1.png" alt="Madhubani Peacock">
+                    <div class="featured-ornament tl"></div>
+                    <div class="featured-ornament tr"></div>
+                    <div class="featured-ornament bl"></div>
+                    <div class="featured-ornament br"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FILTERS -->
+    <section id="explore" class="categories-section">
+        <div class="categories-inner">
+            <span class="section-label">✦ Art Traditions</span>
+            <div class="category-pills">
+                <button class="pill active" data-filter="all">All Works</button>
+                <button class="pill" data-filter="madhubani">🦚 Madhubani</button>
+                <button class="pill" data-filter="tanjore">🪔 Tanjore</button>
+                <button class="pill" data-filter="warli">🌾 Warli</button>
+                <button class="pill" data-filter="pattachitra">🌺 Pattachitra</button>
+                <button class="pill" data-filter="mughal">👑 Mughal</button>
+                <button class="pill" data-filter="kalamkari">🧵 Kalamkari</button>
+                <button class="pill" data-filter="gond">🐅 Gond</button>
+            </div>
+            <div class="gallery-count"><span id="count-display">14</span> artworks</div>
+        </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section id="gallery" class="gallery-section">
+        <div class="gallery-masonry" id="gallery-grid">
+
+            <div class="pin-card reveal" data-category="madhubani" data-artist="Sita Devi">
+                <div class="pin-img-wrap">
+                    <img src="images/art1.png" alt="Peacock of Mithila" loading="lazy">
+                    <div class="pin-overlay">
+                        <button class="pin-save-btn">Save</button>
+                        <div class="pin-actions"><button title="Share">⤴</button><button title="More">⋯</button></div>
+                    </div>
+                </div>
+                <div class="pin-info"><h3>Peacock of Mithila</h3><p>Madhubani · Bihar</p></div>
+            </div>
+
+            <div class="pin-card reveal" data-category="tanjore" data-artist="Ravi Sharma">
+                <div class="pin-img-wrap">
+                    <img src="images/art2.png" alt="Krishna's Divine Flute" loading="lazy">
+                    <div class="pin-overlay">
+                        <button class="pin-save-btn">Save</button>
+                        <div class="pin-actions"><button title="Share">⤴</button><button title="More">⋯</button></div>
+                    </div>
+                </div>
+                <div class="pin-info"><h3>Krishna's Divine Flute</h3><p>Tanjore · Tamil Nadu</p></div>
+            </div>
+
+            <div class="pin-card reveal" data-category="warli" data-artist="Jivya Soma Mashe">
+                <div class="pin-img-wrap">
+                    <img src="images/art3.png" alt="Tarpa Dance" loading="lazy">
+                    <div class="pin-overlay">
+                        <button class="pin-save-btn">Save</button>
+                        <div class="pin-actions"><button title="Share">⤴</button><button title="More">⋯</button></div>
+                    </div>
+                </div>
+                <div class="pin-info"><h3>Tarpa Dance of the Tribes</h3><p>Warli · Maharashtra</p></div>
+            </div>
+
+            <div class="pin-card reveal" data-category="pattachitra" data-artist="Murari Maharana">
+                <div class="pin-img-wrap">
+                    <img src="images/art4.png" alt="Lord Jagannath" loading="lazy">
+                    <div class="pin-overlay">
+                        <button class="pin-save-btn">Save</button>
+                        <div class="pin-actions"><button title="Share">⤴</button><button title="More">⋯</button></div>
+                    </div>
+                </div>
+                <div class="pin-info"><h3>Lord Jagannath's Blessing</h3><p>Pattachitra · Odisha</p></div>
+            </div>
+
+            <div class="pin-card reveal" data-category="mughal" data-artist="Unknown Master">
+                <div class="pin-img-wrap">
+                    <img src="images/art5.png" alt="Royal Mughal Darbar" loading="lazy">
+                    <div class="pin-overlay">
+                        <button class="pin-save-btn">Save</button>
+                        <div class="pin-actions"><button title="Share">⤴</button><button title="More">⋯</button></div>
+                    </div>
+                </div>
+                <div class="pin-info"><h3>A Royal Mughal Darbar</h3><p>Mughal Miniature · Agra</p></div>
+            </div>
+
+            <div class="pin-card reveal" data-category="kalamkari" data-artist="Niranjan Sharma">
+                <div class="pin-img-wrap">
+                    <img src="images/art6.png" alt="Ramayana in Natural Dyes" loading="lazy">
+                    <div class="pin-overlay">
+                        <button class="pin-save-btn">Save</button>
+                        <div class="pin-actions"><button title="Share">⤴</button><button title="More">⋯</button></div>
+                    </div>
+                </div>
+                <div class="pin-info"><h3>Ramayana in Natural Dyes</h3><p>Kalamkari · Andhra Pradesh</p></div>
+            </div>
+
+            <div class="pin-card reveal" data-category="gond" data-artist="Jangarh Singh Shyam">
+                <div class="pin-img-wrap">
+                    <img src="images/art7.png" alt="The Patterned Tiger" loading="lazy">
+                    <div class="pin-overlay">
+                        <button class="pin-save-btn">Save</button>
+                        <div class="pin-actions"><button title="Share">⤴</button><button title="More">⋯</button></div>
+                    </div>
+                </div>
+                <div class="pin-info"><h3>The Patterned Tiger</h3><p>Gond Art · Madhya Pradesh</p></div>
+            </div>
+
+            <div class="pin-card reveal" data-category="madhubani" data-artist="Baua Devi">
+                <div class="pin-img-wrap">
+                    <img src="images/art1.png" alt="Saptasati Fish" style="filter:hue-rotate(30deg) saturate(1.2)" loading="lazy">
+                    <div class="pin-overlay">
+                        <button class="pin-save-btn">Save</button>
+                        <div class="pin-actions"><button title="Share">⤴</button><button title="More">⋯</button></div>
+                    </div>
+                </div>
+                <div class="pin-info"><h3>Saptasati Fish Motif</h3><p>Madhubani · Bihar</p></div>
+            </div>
+
+            <div class="pin-card reveal" data-category="gond" data-artist="Ram Singh Urveti">
+                <div class="pin-img-wrap">
+                    <img src="images/art7.png" alt="Sacred Forest Spirits" style="filter:hue-rotate(180deg) saturate(0.8)" loading="lazy">
+                    <div class="pin-overlay">
+                        <button class="pin-save-btn">Save</button>
+                        <div class="pin-actions"><button title="Share">⤴</button><button title="More">⋯</button></div>
+                    </div>
+                </div>
+                <div class="pin-info"><h3>Sacred Forest Spirits</h3><p>Gond Art · M.P.</p></div>
+            </div>
+
+            <div class="pin-card reveal" data-category="warli" data-artist="Anna Bhau Sathe">
+                <div class="pin-img-wrap">
+                    <img src="images/art3.png" alt="Village Life" style="filter:sepia(0.4) saturate(1.4)" loading="lazy">
+                    <div class="pin-overlay">
+                        <button class="pin-save-btn">Save</button>
+                        <div class="pin-actions"><button title="Share">⤴</button><button title="More">⋯</button></div>
+                    </div>
+                </div>
+                <div class="pin-info"><h3>Village Life Cycle</h3><p>Warli · Maharashtra</p></div>
+            </div>
+
+            <div class="pin-card reveal" data-category="kalamkari" data-artist="Peddi Ramaiah">
+                <div class="pin-img-wrap">
+                    <img src="images/art6.png" alt="Durga Mahishasura" style="filter:hue-rotate(-20deg) saturate(1.3)" loading="lazy">
+                    <div class="pin-overlay">
+                        <button class="pin-save-btn">Save</button>
+                        <div class="pin-actions"><button title="Share">⤴</button><button title="More">⋯</button></div>
+                    </div>
+                </div>
+                <div class="pin-info"><h3>Durga Mahishasura</h3><p>Kalamkari · A.P.</p></div>
+            </div>
+
+            <div class="pin-card reveal" data-category="mughal" data-artist="Abdul Hasan">
+                <div class="pin-img-wrap">
+                    <img src="images/art5.png" alt="The Jeweled Garden" style="filter:hue-rotate(60deg) brightness(1.1)" loading="lazy">
+                    <div class="pin-overlay">
+                        <button class="pin-save-btn">Save</button>
+                        <div class="pin-actions"><button title="Share">⤴</button><button title="More">⋯</button></div>
+                    </div>
+                </div>
+                <div class="pin-info"><h3>The Jeweled Garden</h3><p>Mughal Miniature · Delhi</p></div>
+            </div>
+
+            <div class="pin-card reveal" data-category="pattachitra" data-artist="Sudarshan Sahoo">
+                <div class="pin-img-wrap">
+                    <img src="images/art4.png" alt="Dashavatara" style="filter:hue-rotate(120deg) saturate(1.1)" loading="lazy">
+                    <div class="pin-overlay">
+                        <button class="pin-save-btn">Save</button>
+                        <div class="pin-actions"><button title="Share">⤴</button><button title="More">⋯</button></div>
+                    </div>
+                </div>
+                <div class="pin-info"><h3>Dashavatara Series</h3><p>Pattachitra · Odisha</p></div>
+            </div>
+
+            <div class="pin-card reveal" data-category="tanjore" data-artist="Krishnaswami Pillai">
+                <div class="pin-img-wrap">
+                    <img src="images/art2.png" alt="Devi with Veena" style="filter:hue-rotate(-60deg) saturate(1.2)" loading="lazy">
+                    <div class="pin-overlay">
+                        <button class="pin-save-btn">Save</button>
+                        <div class="pin-actions"><button title="Share">⤴</button><button title="More">⋯</button></div>
+                    </div>
+                </div>
+                <div class="pin-info"><h3>Devi with Veena</h3><p>Tanjore · Tamil Nadu</p></div>
+            </div>
+
+        </div>
+        <div class="empty-state" id="empty-state" style="display:none;">
+            <span>🔍</span>
+            <p>No artworks found. Try another search.</p>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="about-section">
+        <div class="about-inner">
+            <div class="about-text reveal">
+                <span class="section-label" style="color:var(--gold)">✦ Our Story</span>
+                <h2>Celebrating India's <em>Timeless</em> Art</h2>
+                <p>Artify is a digital sanctuary for the rich tapestry of Indian visual arts. From the terracotta villages of Warli to the gilded temples of Tanjore, each piece carries generations of devotion, skill, and cultural memory.</p>
+                <p>We partner with artisans and institutions across India to bring their living traditions to a global audience.</p>
+                <a href="#gallery" class="btn-primary">View the Collection</a>
+            </div>
+            <div class="about-visual reveal">
+                <div class="about-stats">
+                    <div class="stat"><span class="stat-number">12+</span><span class="stat-label">Art Traditions</span></div>
+                    <div class="stat"><span class="stat-number">500+</span><span class="stat-label">Artworks</span></div>
+                    <div class="stat"><span class="stat-number">28</span><span class="stat-label">States Covered</span></div>
+                    <div class="stat"><span class="stat-number">200+</span><span class="stat-label">Living Artisans</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEWSLETTER -->
+    <section class="newsletter-section">
+        <div class="newsletter-inner reveal">
+            <span class="section-label">✦ Stay Inspired</span>
+            <h2>Join the Artify Circle</h2>
+            <p>Get curated art stories, artisan spotlights, and new arrivals every week.</p>
+            <form class="newsletter-form" id="newsletter-form">
+                <input type="email" placeholder="Your email address" required>
+                <button type="submit" class="btn-primary">Subscribe</button>
+            </form>
+            <p class="subscribe-msg" id="subscribe-msg">🙏 Thank you! Welcome to the Artify Circle.</p>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-inner">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <div class="footer-logo"><span class="logo-icon">🪷</span><span class="logo-text">Artify</span></div>
+                    <p>Preserving India's artistic heritage,<br>one masterpiece at a time.</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-col">
+                        <h4>Explore</h4>
+                        <ul>
+                            <li><a href="#gallery">Gallery</a></li>
+                            <li><a href="#featured">Featured</a></li>
+                            <li><a href="#about">About</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-col">
+                        <h4>Art Forms</h4>
+                        <ul>
+                            <li><a href="#gallery">Madhubani</a></li>
+                            <li><a href="#gallery">Tanjore</a></li>
+                            <li><a href="#gallery">Warli</a></li>
+                            <li><a href="#gallery">Gond</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="copyright">© 2026 Artify Indian Art Gallery · Made with 🪷 in India</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- LIGHTBOX -->
+    <div id="lightbox" class="lightbox">
+        <div class="lightbox-backdrop" id="lightbox-backdrop"></div>
+        <div class="lightbox-box">
+            <button class="lightbox-close" id="lightbox-close">✕</button>
+            <img id="lightbox-img" src="" alt="">
+            <div class="lightbox-info">
+                <div class="lightbox-caption" id="lightbox-caption"></div>
+                <div class="lightbox-artist" id="lightbox-artist"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- BACK TO TOP -->
+    <button class="back-to-top" id="back-to-top" title="Back to top">↑</button>
+
+    <script src="script.js"></script>
+</body>
+</html>
